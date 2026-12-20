@@ -1,0 +1,26 @@
+const { contextBridge, ipcRenderer } = require('electron');
+contextBridge.exposeInMainWorld('ledax', {
+  info: () => ipcRenderer.invoke('app:info'),
+  saveSettings: data => ipcRenderer.invoke('settings:save', data),
+  chooseFolder: () => ipcRenderer.invoke('dialog:folder'),
+  chooseImage: () => ipcRenderer.invoke('dialog:image'),
+  fullscreen: () => ipcRenderer.invoke('window:fullscreen'),
+  openWebsite: () => ipcRenderer.invoke('open:website'),
+  openPath: p => ipcRenderer.invoke('open:path', p),
+  openUrl: url => ipcRenderer.invoke('open:url', url),
+  versions: () => ipcRenderer.invoke('versions:list'),
+  installJava: () => ipcRenderer.invoke('java:install'),
+  downloadGame: payload => ipcRenderer.invoke('game:download', payload),
+  startGame: payload => ipcRenderer.invoke('game:start', payload),
+  adminAuth: password => ipcRenderer.invoke('admin:auth', password),
+  adminStatus: () => ipcRenderer.invoke('admin:status'),
+  importResourcePack: () => ipcRenderer.invoke('resourcepack:import'),
+  catalogSearch: payload => ipcRenderer.invoke('catalog:search', payload),
+  catalogInstall: payload => ipcRenderer.invoke('catalog:install', payload),
+  onJavaProgress: callback => ipcRenderer.on('java:progress', (_e, value) => callback(value)),
+  onGameProgress: callback => ipcRenderer.on('game:progress', (_e, value) => callback(value)),
+  onGameError: callback => ipcRenderer.on('game:error', (_e, value) => callback(value)),
+  minimize: () => ipcRenderer.send('window:minimize'),
+  toggleMaximize: () => ipcRenderer.send('window:toggle-maximize'),
+  close: () => ipcRenderer.send('window:close')
+});
